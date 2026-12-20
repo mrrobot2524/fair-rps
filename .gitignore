@@ -1,0 +1,16 @@
+# .NET (результаты сборки)
+bin/
+obj/
+
+# Node / React
+node_modules/
+dist/
+
+# Редакторы
+.vs/
+.vscode/
+.idea/
+
+# Секреты и локальные настройки
+.env
+*.local
