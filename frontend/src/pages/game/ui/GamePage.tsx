@@ -1,6 +1,6 @@
-import { defaultMovesQuery } from "@/entities/move";
+import { useMoves } from "@/entities/move";
 import { Button } from "@/shared/ui";
-import { useQuery } from "@tanstack/react-query";
+// import { useQuery } from "@tanstack/react-query";
 
 import {
   NotebookText,
@@ -11,12 +11,7 @@ import {
 } from "lucide-react";
 
 export function GamePage() {
-  const {
-    data: moves,
-    isPending,
-    isError,
-    error,
-  } = useQuery(defaultMovesQuery());
+  const { moves, isPending, isError, error } = useMoves();
 
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-8 px-4">
@@ -33,37 +28,40 @@ export function GamePage() {
 
       {isError && (
         <div className="flex flex-col items-center gap-3">
-          <p className="text-red-400">{error.message}</p>
+          <p className="text-red-400">{error?.message}</p>
           <Button variant="secondary">Повторить</Button>
         </div>
       )}
 
-      {moves && (
-        <div className="flex flex-wrap justify-center gap-3">
-          {moves.map((move) => (
-            <Button
-              className="flex flex-wrap justify-center items-center gap-2"
-              key={move}
-            >
-              {move === "Камень" ? (
-                <>
-                  <Stone />
-                  {move}
-                </>
-              ) : move === "Бумага" ? (
-                <>
-                  <ScrollText />
-                  {move}
-                </>
-              ) : (
-                <>
-                  <Scissors />
-                  {move}
-                </>
-              )}
-            </Button>
-          ))}
-        </div>
+      {moves.length > 0 && (
+        <>
+          <div className="flex flex-wrap justify-center gap-3">
+            {moves.map((move) => (
+              <Button
+                className="flex flex-wrap justify-center items-center gap-2"
+                key={move.id}
+              >
+                {move.name === "Камень" ? (
+                  <>
+                    <Stone />
+                    {move.name}
+                  </>
+                ) : move.name === "Бумага" ? (
+                  <>
+                    <ScrollText />
+                    {move.name}
+                  </>
+                ) : (
+                  <>
+                    <Scissors />
+                    {move.name}
+                  </>
+                )}
+              </Button>
+            ))}
+          </div>
+          <p className="text-sm text-slate-500">Ходов в игре: {moves.length}</p>
+        </>
       )}
 
       <div className="flex gap-3">
