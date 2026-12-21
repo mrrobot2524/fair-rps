@@ -1,26 +1,83 @@
+import { defaultMovesQuery } from "@/entities/move";
 import { Button } from "@/shared/ui";
-import { NotebookText, Settings } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+
+import {
+  NotebookText,
+  Scissors,
+  ScrollText,
+  Settings,
+  Stone,
+} from "lucide-react";
 
 export function GamePage() {
+  const {
+    data: moves,
+    isPending,
+    isError,
+    error,
+  } = useQuery(defaultMovesQuery());
+
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-8 px-4">
-      <h1 className="font-game text-3xl text-amber-400 drop-shadow-[0_4px_0_#b45309] sm:text-4xl">
+      <h1 className="font-game text-3xl text-amber-4-700 drop-shadow-[0_4px_0_#b45309] sm:text-4xl">
         Fair RPS
       </h1>
-      <p className="text-slate-100">Честная игра с любым числом ходов</p>
+      <p className="text-slate-100 font-game">
+        Честная игра с любым числом ходов
+      </p>
 
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button>Камень</Button>
-        <Button>Бумага</Button>
-        <Button>Ножница</Button>
-      </div>
+      {isPending && (
+        <p className="animate-pulse text-slate-400">Загрузка ходов ...</p>
+      )}
+
+      {isError && (
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-red-400">{error.message}</p>
+          <Button variant="secondary">Повторить</Button>
+        </div>
+      )}
+
+      {moves && (
+        <div className="flex flex-wrap justify-center gap-3">
+          {moves.map((move) => (
+            <Button
+              className="flex flex-wrap justify-center items-center gap-2"
+              key={move}
+            >
+              {move === "Камень" ? (
+                <>
+                  <Stone />
+                  {move}
+                </>
+              ) : move === "Бумага" ? (
+                <>
+                  <ScrollText />
+                  {move}
+                </>
+              ) : (
+                <>
+                  <Scissors />
+                  {move}
+                </>
+              )}
+            </Button>
+          ))}
+        </div>
+      )}
 
       <div className="flex gap-3">
-        <Button variant="secondary">
+        <Button
+          variant="secondary"
+          className="flex flex-wrap justify-center items-center gap-2"
+        >
           <Settings />
           Настройка
         </Button>
-        <Button variant="ghost">
+        <Button
+          variant="ghost"
+          className="flex flex-wrap justify-center items-center gap-2"
+        >
           <NotebookText />
           Правила
         </Button>
