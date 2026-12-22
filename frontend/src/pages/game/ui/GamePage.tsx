@@ -1,43 +1,34 @@
-import { Button } from "@/shared";
+import { BookOpen, Settings } from "lucide-react";
+import { useState } from "react";
 import { GameBoard } from "@/widgets/game-board";
 import { SettingsDialog } from "@/widgets/settings-dialog";
-// import { useQuery } from "@tanstack/react-query";
-
-import { NotebookText, Settings } from "lucide-react";
-import { useState } from "react";
+import { Button } from "@/shared/ui";
 
 export function GamePage() {
   const [settingsOpen, setSettingsOpen] = useState(false);
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-8 px-4">
-      <h1 className="text-3xl sm:text-4xl">Fair RPS</h1>
-      <p className="text-slate-100 font-game">
-        Честная игра с любым числом ходов
-      </p>
+    <div className="mx-auto flex min-h-screen max-w-xl flex-col gap-8 px-4 py-6">
+      <header className="flex items-center justify-between">
+        <h1 className="text-lg font-semibold">Fair RPS</h1>
+        <nav className="flex gap-1">
+          <Button variant="ghost">
+            <BookOpen size={16} /> Правила
+          </Button>
+          <Button variant="ghost" onClick={() => setSettingsOpen(true)}>
+            <Settings size={16} /> Настройки
+          </Button>
+        </nav>
+      </header>
 
-      <GameBoard />
+      <main>
+        <GameBoard />
+      </main>
 
-      <div className="flex gap-3">
-        <Button
-          variant="secondary"
-          className="flex flex-wrap justify-center items-center gap-2"
-          onClick={() => setSettingsOpen(true)}
-        >
-          <Settings />
-          Настройка
-        </Button>
-        <Button
-          variant="ghost"
-          className="flex flex-wrap justify-center items-center gap-2"
-        >
-          <NotebookText />
-          Правила
-        </Button>
-      </div>
       <SettingsDialog
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
       />
-    </main>
+    </div>
   );
 }

@@ -36,7 +36,7 @@ function SettingsContent({ onClose }: { onClose: () => void }) {
         onReorder={reorder}
       />
 
-      <div className="flex flex-wrap justify-between gap-2 border-t border-slate-700 pt-4">
+      <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-4">
         <Button
           variant="ghost"
           disabled={!defaults}

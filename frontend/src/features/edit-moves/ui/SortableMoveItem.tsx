@@ -1,7 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { GripVertical, X } from "lucide-react";
 import type { Move } from "@/entities/move";
-import { Button } from "@/shared/ui";
 
 interface SortableMoveItemProps {
   move: Move;
@@ -37,7 +37,7 @@ export function SortableMoveItem({
     <li
       ref={setNodeRef}
       style={style}
-      className={`flex items-center gap-2 rounded-xl p-1 ${isDragging ? "relative z-10 bg-slate-800 shadow-lg ring-2 ring-amber-400" : ""}`}
+      className={`flex items-start gap-2 rounded-md py-1 ${isDragging ? "relative z-10 bg-surface shadow-md" : ""}`}
     >
       <button
         ref={setActivatorNodeRef}
@@ -45,34 +45,43 @@ export function SortableMoveItem({
         {...listeners}
         type="button"
         aria-label={`Перетащить ${move.name}`}
-        className="cursor-grab touch-none rounded px-1 text-slate-500 hover:text-slate-200 active:cursor-grabbing"
+        className="mt-2 cursor-grab touch-none text-muted hover:text-fg active:cursor-grabbing"
       >
-        ⠿
+        <GripVertical size={18} aria-hidden />
       </button>
-      <span className="w-6 text-right text-sm text-slate-500">
-        {index + 1}.
+      <span className="mt-2 w-5 text-right text-sm text-muted tabular-nums">
+        {index + 1}
       </span>
       <div className="flex flex-1 flex-col">
         <input
           value={move.name}
           onChange={(e) => onRename(move.id, e.target.value)}
           maxLength={30}
-          className="rounded-lg bg-slate-800 px-3 py-2 ring-1 ring-slate-600 outline-none focus:ring-2 focus:ring-amber-400"
+          aria-label={`Название хода ${index + 1}`}
+          className="rounded-md border border-line px-3 py-2 outline-none focus:border-neutral-400"
         />
         {beatsNames.length > 0 && (
-          <span className="mt-1 pl-1 text-xs text-slate-500">
-            бьёт: {beatsNames.join(", ")}
-          </span>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1 text-xs text-muted">
+            бьёт
+            {beatsNames.map((name) => (
+              <span
+                key={name}
+                className="rounded bg-neutral-100 px-1.5 py-0.5 text-fg"
+              >
+                {name}
+              </span>
+            ))}
+          </div>
         )}
       </div>
-      <Button
-        variant="ghost"
-        className="px-3 py-2"
+      <button
+        type="button"
         aria-label={`Удалить ${move.name}`}
         onClick={() => onRemove(move.id)}
+        className="mt-1 rounded-md p-1.5 text-muted hover:bg-neutral-100 hover:text-fg"
       >
-        ✕
-      </Button>
+        <X size={16} aria-hidden />
+      </button>
     </li>
   );
 }

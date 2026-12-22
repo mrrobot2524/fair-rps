@@ -52,10 +52,9 @@ export function MovesEditor({
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-slate-400">
-        Порядок задаёт правила: каждый ход бьёт половину ходов перед собой (по
-        кругу) и проигрывает половине ходов после себя. Перетаскивайте ходы за
-        значок ⠿.
+      <p className="text-sm text-muted">
+        Порядок задаёт правила: ход бьёт половину ходов перед собой (по кругу) и
+        проигрывает остальным. Меняйте порядок перетаскиванием.
       </p>
 
       <DndContext
@@ -67,7 +66,7 @@ export function MovesEditor({
           items={moves.map((m) => m.id)}
           strategy={verticalListSortingStrategy}
         >
-          <ol className="flex flex-col gap-1">
+          <ol className="flex max-h-[50vh] flex-col gap-1 overflow-y-auto pr-1">
             {moves.map((move, index) => (
               <SortableMoveItem
                 key={move.id}
@@ -82,13 +81,18 @@ export function MovesEditor({
         </SortableContext>
       </DndContext>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button variant="secondary" onClick={() => onAdd(1)}>
           + 1 ход
         </Button>
         <Button variant="secondary" onClick={() => onAdd(2)}>
           + 2 хода
         </Button>
+        <span
+          className={`ml-auto text-sm ${error ? "text-danger" : "text-muted"}`}
+        >
+          {error ?? `Ходов: ${moves.length}`}
+        </span>
       </div>
 
       <p className={`text-sm ${error ? "text-red-400" : "text-emerald-400"}`}>
