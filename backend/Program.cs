@@ -9,6 +9,9 @@ builder.Services.AddSingleton<RoundStore>();
 
 var app = builder.Build();
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.MapGet("/api/health", () => "ok");
 
 app.MapGet("/api/moves/default", () => new[] {"Камень", "Бумага", "Ножницы"});
@@ -60,6 +63,10 @@ app.MapPost("/api/rounds/{id}/move", (string id, MoveRequest request, RoundStore
         hmac = round.Hmac
     });
 });
+
+app.Map("/api/{**rest}", () => Results.NotFound(new { error = "Нет такого адреса API." }));
+
+app.MapFallbackToFile("index.html");
 
 app.Run();
 
