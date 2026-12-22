@@ -1,5 +1,20 @@
-import type { Move } from "@/entities/move";
+import {
+  closestCenter,
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { beats, type Move } from "@/entities/move";
 import { Button } from "@/shared/ui";
+import { SortableMoveItem } from "./SortableMoveItem";
 
 interface MovesEditorProps {
   moves: Move[];
@@ -7,6 +22,7 @@ interface MovesEditorProps {
   onAdd: (count?: number) => void;
   onRemove: (id: string) => void;
   onRename: (id: string, name: string) => void;
+  onReorder: (fromIndex: number, toIndex: number) => void;
 }
 
 export function MovesEditor({
@@ -15,37 +31,56 @@ export function MovesEditor({
   onAdd,
   onRemove,
   onRename,
+  onReorder,
 }: MovesEditorProps) {
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
+
+  const names = moves.map((m) => m.name);
+  const showRules = error === null;
+
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    const from = moves.findIndex((m) => m.id === active.id);
+    const to = moves.findIndex((m) => m.id === over.id);
+    onReorder(from, to);
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-slate-400">
         Порядок задаёт правила: каждый ход бьёт половину ходов перед собой (по
-        кругу) и проигрывает половине ходов после себя.
+        кругу) и проигрывает половине ходов после себя. Перетаскивайте ходы за
+        значок ⠿.
       </p>
 
-      <ol className="flex flex-col gap-2">
-        {moves.map((move, index) => (
-          <li key={move.id} className="flex items-center gap-2">
-            <span className="w-6 text-right text-sm text-slate-500">
-              {index + 1}.
-            </span>
-            <input
-              value={move.name}
-              onChange={(e) => onRename(move.id, e.target.value)}
-              maxLength={30}
-              className="flex-1 rounded-lg bg-slate-800 px-3 py-2 ring-1 ring-slate-600 outline-none focus:ring-2 focus:ring-amber-400"
-            />
-            <Button
-              variant="ghost"
-              className="px-3 py-2"
-              aria-label={`Удалить ${move.name}`}
-              onClick={() => onRemove(move.id)}
-            >
-              ✕
-            </Button>
-          </li>
-        ))}
-      </ol>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext
+          items={moves.map((m) => m.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          <ol className="flex flex-col gap-1">
+            {moves.map((move, index) => (
+              <SortableMoveItem
+                key={move.id}
+                move={move}
+                index={index}
+                beatsNames={showRules ? beats(names, index) : []}
+                onRemove={onRemove}
+                onRename={onRename}
+              />
+            ))}
+          </ol>
+        </SortableContext>
+      </DndContext>
 
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" onClick={() => onAdd(1)}>

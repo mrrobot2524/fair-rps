@@ -17,7 +17,8 @@ export function SettingsDialog({ open, onClose }: SettingsDialogProps) {
 }
 
 function SettingsContent({ onClose }: { onClose: () => void }) {
-  const { draft, error, add, remove, rename, reset, save } = useMovesDraft();
+  const { draft, error, add, remove, rename, reorder, reset, save } =
+    useMovesDraft();
   const { data: defaults } = useQuery(defaultMovesQuery());
 
   const handleSave = () => {
@@ -32,6 +33,7 @@ function SettingsContent({ onClose }: { onClose: () => void }) {
         onAdd={add}
         onRemove={remove}
         onRename={rename}
+        onReorder={reorder}
       />
 
       <div className="flex flex-wrap justify-between gap-2 border-t border-slate-700 pt-4">

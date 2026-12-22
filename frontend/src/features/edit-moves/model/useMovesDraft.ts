@@ -1,3 +1,4 @@
+import { arrayMove } from "@dnd-kit/sortable";
 import { useState } from "react";
 import { createMove, useMovesStore, type Move } from "@/entities/move";
 import { randomName } from "@/shared/lib";
@@ -28,6 +29,9 @@ export function useMovesDraft() {
       current.map((m) => (m.id === id ? { ...m, name } : m)),
     );
 
+  const reorder = (fromIndex: number, toIndex: number) =>
+    setDraft((current) => arrayMove(current, fromIndex, toIndex));
+
   const reset = (defaults: string[]) => setDraft(defaults.map(createMove));
 
   const save = () => {
@@ -38,5 +42,5 @@ export function useMovesDraft() {
     return true;
   };
 
-  return { draft, setDraft, error, add, remove, rename, reset, save };
+  return { draft, error, add, remove, rename, reorder, reset, save };
 }
