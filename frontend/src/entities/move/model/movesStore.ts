@@ -1,18 +1,18 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 import type { Move } from "./types";
+import { createMove } from "./createMove";
 
 interface MovesState {
   moves: Move[];
   initialized: boolean;
   setMoves: (names: string[]) => void;
+  replaceMoves: (moves: Move[]) => void;
   addMove: (name: string) => void;
   removeMove: (id: string) => void;
   renameMove: (id: string, name: string) => void;
   reorderMoves: (fromIndex: number, toIndex: number) => void;
 }
-
-const toMove = (name: string): Move => ({ id: crypto.randomUUID(), name });
 
 export const useMovesStore = create<MovesState>()(
   devtools(
@@ -21,11 +21,18 @@ export const useMovesStore = create<MovesState>()(
       initialized: false,
 
       setMoves: (names) =>
-        set({ moves: names.map(toMove), initialized: true }, false, "setMoves"),
+        set(
+          { moves: names.map(createMove), initialized: true },
+          false,
+          "setMoves",
+        ),
+
+      replaceMoves: (moves) =>
+        set({ moves, initialized: true }, false, "replaceMoves"),
 
       addMove: (name) =>
         set(
-          (state) => ({ moves: [...state.moves, toMove(name)] }),
+          (state) => ({ moves: [...state.moves, createMove(name)] }),
           false,
           "addMove",
         ),
