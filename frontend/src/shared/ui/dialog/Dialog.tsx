@@ -6,9 +6,16 @@ interface DialogProps {
   onClose: () => void;
   title: string;
   children: ReactNode;
+  wide?: boolean;
 }
 
-export function Dialog({ open, onClose, title, children }: DialogProps) {
+export function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+  wide = false,
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -25,7 +32,7 @@ export function Dialog({ open, onClose, title, children }: DialogProps) {
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className="m-auto w-[min(32rem,calc(100%-2rem))] rounded-lg border border-line bg-surface p-0 text-fg backdrop:bg-black/40"
+      className={`m-auto ${wide ? "w-[min(48rem,calc(100%-2rem))]" : "w-[min(32rem,calc(100%-2rem))]"} rounded-lg border border-line bg-surface p-0 text-fg backdrop:bg-black/40`}
     >
       <div className="flex flex-col gap-5 p-6">
         <div className="flex items-center justify-between">

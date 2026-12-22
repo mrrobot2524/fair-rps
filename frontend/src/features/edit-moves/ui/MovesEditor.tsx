@@ -95,7 +95,7 @@ export function MovesEditor({
         </span>
       </div>
 
-      <p className={`text-sm ${error ? "text-red-400" : "text-emerald-400"}`}>
+      <p className={`text-sm ${error ? "text-red-400" : "text-black"}`}>
         {error ?? `Всё в порядке: ${moves.length} ходов.`}
       </p>
     </div>
