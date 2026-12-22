@@ -10,9 +10,7 @@ export function GamePage() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-8 px-4">
-      <h1 className="font-game text-3xl text-amber-4-700 drop-shadow-[0_4px_0_#b45309] sm:text-4xl">
-        Fair RPS
-      </h1>
+      <h1 className="text-3xl sm:text-4xl">Fair RPS</h1>
       <p className="text-slate-100 font-game">
         Честная игра с любым числом ходов
       </p>

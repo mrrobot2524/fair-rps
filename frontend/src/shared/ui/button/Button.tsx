@@ -7,11 +7,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-amber-300 text-slate-950 shadow-[0_4px_0_0_#b45309] hover:bg-amber-400 active:translate-y-1 active:shadow-none",
-  secondary:
-    "bg-slate-800 text-slate-100 ring-1 ring-slate-600 hover:bg-slate-700",
-  ghost: "text-slate-300 hover:bg-slate-800 hover:text-white",
+  primary: "bg-fg text-white hover:bg-neutral-700",
+  secondary: "border border-line bg-surface hover:border-neutral-400",
+  ghost: "text-muted hover:bg-neutral-100 hover:text-fg",
 };
 
 export function Button({
@@ -21,7 +19,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`cursor-pointer rounded-xl px-5 py-3 font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
+      className={`cursor-pointer inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${variants[variant]} ${className}`}
       {...props}
     />
   );
