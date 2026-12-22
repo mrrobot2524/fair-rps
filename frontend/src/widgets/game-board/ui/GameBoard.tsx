@@ -2,6 +2,7 @@ import { useMoves } from "@/entities/move";
 import { usePlayRound } from "@/features/play-round/model/usePlayRound";
 import { HmacCommitment } from "@/features/play-round/ui/HmacCommitment";
 import { RoundResultCard } from "@/features/play-round/ui/RoundResultCard";
+import { VerifyFairness } from "@/features/verify-fairness";
 import { Button } from "@/shared/ui";
 import { Scissors, ScrollText, Stone } from "lucide-react";
 
@@ -36,7 +37,13 @@ export function GameBoard() {
 
   if (round.phase === "finished" && round.result) {
     return (
-      <RoundResultCard result={round.result} onPlayAgain={round.newRound} />
+      <RoundResultCard result={round.result} onPlayAgain={round.newRound}>
+        <VerifyFairness
+          hmacKey={round.result.key}
+          computerMove={round.result.computerMove}
+          expectedHmac={round.result.hmac}
+        />
+      </RoundResultCard>
     );
   }
 

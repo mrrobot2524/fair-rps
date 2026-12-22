@@ -1,5 +1,6 @@
-import type { Outcome, RoundResult } from "@/entities/move/round";
+import type { ReactNode } from "react";
 import { Button, Card } from "@/shared/ui";
+import type { Outcome, RoundResult } from "@/entities/move/round";
 
 const outcomeView: Record<Outcome, { text: string; className: string }> = {
   Win: { text: "Победа!", className: "text-emerald-400" },
@@ -10,9 +11,14 @@ const outcomeView: Record<Outcome, { text: string; className: string }> = {
 interface RoundResultCardProps {
   result: RoundResult;
   onPlayAgain: () => void;
+  children?: ReactNode;
 }
 
-export function RoundResultCard({ result, onPlayAgain }: RoundResultCardProps) {
+export function RoundResultCard({
+  result,
+  onPlayAgain,
+  children,
+}: RoundResultCardProps) {
   const view = outcomeView[result.result];
 
   return (
@@ -34,6 +40,8 @@ export function RoundResultCard({ result, onPlayAgain }: RoundResultCardProps) {
         <p className="text-slate-400">Ключ HMAC:</p>
         <p className="font-mono break-all text-sky-400">{result.key}</p>
       </div>
+
+      {children}
 
       <Button onClick={onPlayAgain}>Сыграть ещё</Button>
     </Card>
